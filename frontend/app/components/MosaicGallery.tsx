@@ -50,10 +50,12 @@ function getThumbUrl(item: GalleryItem): string | null {
   if (item.type === 'video') {
     const thumb = item.videoThumbnail ?? item.image
     // Use hotspot-aware crop so thumbnail always frames the subject
-    return thumb ? urlForImage(thumb)?.width(w).height(Math.round(w * 0.75)).fit('crop').auto('format').url() ?? null : null
+    return thumb
+      ? urlForImage(thumb)?.width(w).height(Math.round(w * 0.75)).fit('crop').quality(80).url() ?? null
+      : null
   }
   return item.image
-    ? urlForImage(item.image)?.width(w).height(Math.round(w * 0.75)).fit('crop').auto('format').url() ?? null
+    ? urlForImage(item.image)?.width(w).height(Math.round(w * 0.75)).fit('crop').quality(80).url() ?? null
     : null
 }
 
@@ -212,7 +214,13 @@ export function MosaicGallery({items, columns = 3, gap = 'small'}: MosaicGallery
               ) : currentItem.image ? (
                 <div className="relative w-full h-full">
                   <Image
-                    src={urlForImage(currentItem.image)?.url() ?? ''}
+                    src={
+                      urlForImage(currentItem.image)
+                        ?.width(2400)
+                        .fit('max')
+                        .quality(85)
+                        .url() ?? ''
+                    }
                     alt={currentItem.image.alt ?? currentItem.title ?? ''}
                     fill
                     className="object-contain"

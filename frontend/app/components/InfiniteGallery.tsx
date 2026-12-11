@@ -125,13 +125,19 @@ export function InfiniteGallery({items}: Props) {
   const zoomOut = () => setScale((s) => Math.max(s / 1.25, 0.2))
   const resetView = () => { setCam({x: 0, y: 0}); setScale(1) }
 
-  // ── Thumb URL helper ──
+  // ── Thumb URL helper — Sanity CDN resizes/formats (bypass Vercel /_next/image) ──
   const thumbUrl = (item: GalleryMediaItem): string | null => {
-    if (item.mediaType === 'video') {
-      const src = item.videoThumbnail ?? item.image
-      return src ? urlForImage(src)?.url() ?? null : null
-    }
-    return item.image ? urlForImage(item.image)?.url() ?? null : null
+    const src =
+      item.mediaType === 'video' ? (item.videoThumbnail ?? item.image) : item.image
+    if (!src) return null
+    return (
+      urlForImage(src)
+        ?.width(CELL_W * 2)
+        .height(CELL_H * 2)
+        .fit('crop')
+        .quality(80)
+        .url() ?? null
+    )
   }
 
   return (
@@ -327,7 +333,13 @@ export function InfiniteGallery({items}: Props) {
               ) : currentItem.image ? (
                 <div className="relative w-full h-full">
                   <Image
-                    src={urlForImage(currentItem.image)?.url() ?? ''}
+                    src={
+                      urlForImage(currentItem.image)
+                        ?.width(2400)
+                        .fit('max')
+                        .quality(85)
+                        .url() ?? ''
+                    }
                     alt={currentItem.image.alt ?? currentItem.name ?? ''}
                     fill
                     className="object-contain"

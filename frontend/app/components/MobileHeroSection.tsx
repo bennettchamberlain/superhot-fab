@@ -34,7 +34,7 @@ export default function MobileHeroSection({ className = "" }: MobileHeroSectionP
                 </clipPath>
               </defs>
               <image
-                href="/assets/images/project1.JPG"
+                href="/assets/images/project1.webp"
                 width="1000"
                 height="700"
                 clipPath="url(#crtMaskMobile)"
@@ -62,7 +62,7 @@ export default function MobileHeroSection({ className = "" }: MobileHeroSectionP
               <div className="flex flex-col items-center gap-4 px-4 w-full justify-center">
                 <div className="animate-float flex-shrink-0">
                   <Image
-                    src="/assets/images/superhotfin.png"
+                    src="/assets/images/superhotfin.webp"
                     alt="Superhot Fabrication Logo"
                     width={150}
                     height={150}
