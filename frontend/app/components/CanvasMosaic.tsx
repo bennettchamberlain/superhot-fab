@@ -379,7 +379,7 @@ export function CanvasMosaic({
             const isVideo = cell.item.mediaType === 'video'
             const src = sanityImageSrc(isVideo ? (cell.item.videoThumbnail ?? cell.item.image) : cell.item.image)
             const url = src
-              ? urlForImage(src)?.width(cell.w * 2).height(cell.h * 2).fit('crop').auto('format').url() ?? null
+              ? urlForImage(src)?.width(cell.w * 2).height(cell.h * 2).fit('crop').quality(80).url() ?? null
               : null
 
             return (
@@ -482,7 +482,7 @@ export function CanvasMosaic({
               ) : currentItem.image ? (
                 <div className="relative w-full h-full">
                   <Image
-                    src={urlForImage(sanityImageSrc(currentItem.image)!)?.width(2400).fit('max').auto('format').url() ?? ''}
+                    src={urlForImage(sanityImageSrc(currentItem.image)!)?.width(2400).fit('max').quality(85).url() ?? ''}
                     alt={currentItem.image.alt ?? currentItem.name ?? ''}
                     fill
                     className="object-contain"

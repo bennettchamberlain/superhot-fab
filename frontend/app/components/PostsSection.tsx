@@ -36,7 +36,7 @@ export default function PostsSection({ posts, className = "" }: PostsSectionProp
                   </clipPath>
                 </defs>
                 <image
-                  href="/assets/images/project1.JPG"
+                  href="/assets/images/project1.webp"
                   width="1000"
                   height="700"
                   clipPath={`url(#crtMaskProject${post._id})`}

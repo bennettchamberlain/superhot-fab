@@ -34,7 +34,7 @@ export default function HeroSection({ className = "" }: HeroSectionProps) {
                 </clipPath>
               </defs>
               <image
-                href="/assets/images/project1.JPG"
+                href="/assets/images/project1.webp"
                 width="1000"
                 height="700"
                 clipPath="url(#crtMask)"
@@ -62,7 +62,7 @@ export default function HeroSection({ className = "" }: HeroSectionProps) {
               <div className="flex items-center gap-8 md:gap-12 px-4 md:px-12 w-full justify-center">
                 <div className="animate-float flex-shrink-0">
                   <Image
-                    src="/assets/images/superhotfin.png"
+                    src="/assets/images/superhotfin.webp"
                     alt="Superhot Fabrication Logo"
                     width={220}
                     height={220}
