@@ -174,8 +174,8 @@ function thumbUrl(item: GalleryMediaItem, w: number, h: number): string | null {
     urlForImage(src)
       ?.width(w)
       .height(h)
-      .fit('crop')        // enables hotspot-based cropping
-      .auto('format')     // WebP where supported
+      .fit('crop') // enables hotspot-based cropping; auto=format via urlForImage
+      .quality(80)
       .url() ?? null
   )
 }
@@ -351,7 +351,7 @@ export function JustifiedMosaic({
               ) : currentItem.image ? (
                 <div className="relative w-full h-full">
                   <Image
-                    src={urlForImage(currentItem.image)?.width(2400).fit('max').auto('format').url() ?? ''}
+                    src={urlForImage(currentItem.image)?.width(2400).fit('max').quality(85).url() ?? ''}
                     alt={currentItem.image.alt ?? currentItem.name ?? ''}
                     fill
                     className="object-contain"

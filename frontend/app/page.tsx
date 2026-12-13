@@ -95,7 +95,7 @@ export default function IndexPage() {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ zIndex: 10 }}>
         <div className="md:hidden" style={{ marginBottom: 'calc(3% - 2px)' }}>
           <Image
-            src="/assets/images/superhotfin.png"
+            src="/assets/images/superhotfin.webp"
             alt="Superhot Fabrication Logo"
             width={80}
             height={80}
@@ -105,7 +105,7 @@ export default function IndexPage() {
         </div>
         <div className="hidden md:block" style={{ marginTop: '23px' }}>
           <Image
-            src="/assets/images/superhotfin.png"
+            src="/assets/images/superhotfin.webp"
             alt="Superhot Fabrication Logo"
             width={200}
             height={200}

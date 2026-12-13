@@ -10,10 +10,11 @@ const builder = imageUrlBuilder({
   dataset: dataset || '',
 })
 
-// Create an image URL builder using the client
-// Export a function that can be used to get image URLs
+// Create an image URL builder using the client.
+// Always request auto format (WebP/AVIF) so Sanity's CDN handles
+// optimization instead of Vercel Image Optimization.
 export function urlForImage(source: SanityImageSource) {
-  return builder.image(source)
+  return builder.image(source).auto('format')
 }
 
 export function resolveOpenGraphImage(
