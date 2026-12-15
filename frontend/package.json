@@ -11,6 +11,7 @@
     "typegen": "npx sanity typegen generate"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.1",
     "@sanity/client": "^7.21.0",
     "@sanity/image-url": "^1.2.0",
     "@sanity/uuid": "^3.0.2",

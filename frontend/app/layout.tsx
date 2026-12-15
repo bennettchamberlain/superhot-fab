@@ -1,5 +1,6 @@
 import './globals.css'
 
+import {GoogleAnalytics} from '@next/third-parties/google'
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import type {Metadata} from 'next'
 import {draftMode} from 'next/headers'
@@ -56,6 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({children}: {children: React.ReactNode}) {
   const {isEnabled: isDraftMode} = await draftMode()
   const {data: playlist} = await sanityFetch({query: musicPlaylistQuery, stega: false})
+  const gaId = process.env.NEXT_PUBLIC_GA_ID || 'G-1EL8JV0XZG'
 
   const musicTracks: import('@/app/components/MusicPlayer').MusicTrack[] =
     (playlist?.tracks ?? []).flatMap((t) =>
@@ -94,6 +96,7 @@ export default async function RootLayout({children}: {children: React.ReactNode}
         </CartProvider>
         <MusicPlayer tracks={musicTracks} />
         <SpeedInsights />
+        {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId={gaId} />}
       </body>
     </html>
   )
