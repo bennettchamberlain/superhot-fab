@@ -3,15 +3,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ShimmerText from './components/ShimmerText';
 import HomeHoverEffect from './components/HomeHoverEffect';
+import LocalBusinessJsonLd from './components/LocalBusinessJsonLd';
 
 export const metadata: Metadata = {
   title: 'Superhot Fabrication — We Construct Your Concepts',
   description: 'We Construct Your Concepts',
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function IndexPage() {
   return (
     <main className="relative w-full bg-black overflow-hidden text-white" style={{ height: '100svh', minHeight: '-webkit-fill-available' }}>
+      <LocalBusinessJsonLd />
 
       {/* Radiating lines — SVG with exact same % coords as clip-paths */}
       <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 4 }}>

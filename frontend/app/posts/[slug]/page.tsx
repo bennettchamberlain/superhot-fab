@@ -47,6 +47,9 @@ export async function generateMetadata(props: Props, parent: ResolvingMetadata):
     authors: post?.author ? [{name: post.author}] : [],
     title: post?.title,
     description: post?.excerpt,
+    alternates: {
+      canonical: `/posts/${params.slug}`,
+    },
     openGraph: {
       images: ogImage ? [ogImage, ...previousImages] : previousImages,
     },

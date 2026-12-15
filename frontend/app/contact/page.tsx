@@ -3,6 +3,9 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Contact — Superhot Fabrication',
   description: 'Get in touch with Superhot Fabrication.',
+  alternates: {
+    canonical: '/contact',
+  },
 };
 
 export default function ContactPage() {

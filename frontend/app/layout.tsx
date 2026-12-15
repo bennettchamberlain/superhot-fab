@@ -18,6 +18,7 @@ import {sanityFetch, SanityLive} from '@/sanity/lib/live'
 import {settingsQuery, musicPlaylistQuery} from '@/sanity/lib/queries'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 import {handleError} from '@/app/client-utils'
+import {getSiteUrl} from '@/lib/site'
 
 /**
  * Generate metadata for the page.
@@ -33,13 +34,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = settings?.description || demo.description
 
   const ogImage = resolveOpenGraphImage(settings?.ogImage)
-  let metadataBase: URL | undefined = undefined
+  // Prefer the configured public site URL so absolute canonicals/OG URLs always
+  // include a scheme. Fall back to Sanity ogImage.metadataBase when present.
+  let metadataBase = new URL(getSiteUrl())
   try {
-    metadataBase = settings?.ogImage?.metadataBase
-      ? new URL(settings.ogImage.metadataBase)
-      : undefined
+    if (settings?.ogImage?.metadataBase) {
+      metadataBase = new URL(settings.ogImage.metadataBase)
+      if (metadataBase.protocol === 'http:' && metadataBase.hostname !== 'localhost') {
+        metadataBase.protocol = 'https:'
+      }
+    }
   } catch {
-    // ignore
+    // keep getSiteUrl() default
   }
   return {
     metadataBase,

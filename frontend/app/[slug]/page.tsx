@@ -54,6 +54,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: pageData?.name ?? 'Page',
     description: pageData?.heading ?? '',
+    alternates: {
+      canonical: `/${params.slug}`,
+    },
   } satisfies Metadata
 }
 
