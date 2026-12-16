@@ -39,6 +39,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: `${product.title} | Shop`,
     description: product.shortDescription || product.excerpt || `Shop ${product.title} at Superhot Fabrication`,
+    alternates: {
+      canonical: `/shop/${params.slug}`,
+    },
   }
 }
 

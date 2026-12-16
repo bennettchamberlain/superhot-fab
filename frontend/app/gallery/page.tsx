@@ -32,6 +32,9 @@ const GALLERIES_QUERY = `*[_type == "gallery" && slug.current == "fabrication-po
 export const metadata: Metadata = {
   title: 'Gallery — Superhot Fabrication',
   description: 'Portfolio of custom fabrication projects',
+  alternates: {
+    canonical: '/gallery',
+  },
 }
 
 export default async function GalleryListPage() {

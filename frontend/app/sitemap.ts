@@ -1,7 +1,7 @@
 import {MetadataRoute} from 'next'
 import {sanityFetch} from '@/sanity/lib/live'
 import {sitemapData} from '@/sanity/lib/queries'
-import {headers} from 'next/headers'
+import {getSiteUrl} from '@/lib/site'
 
 /**
  * This file creates a sitemap (sitemap.xml) for the application. Learn more about sitemaps in Next.js here: https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
@@ -12,11 +12,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const allPostsAndPages = await sanityFetch({
     query: sitemapData,
   })
-  const headersList = await headers()
+  const baseUrl = getSiteUrl()
   const sitemap: MetadataRoute.Sitemap = []
-  const domain: string = headersList.get('host') as string
   sitemap.push({
-    url: domain as string,
+    url: baseUrl,
     lastModified: new Date(),
     priority: 1,
     changeFrequency: 'monthly',
@@ -40,12 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         case 'post':
           priority = 0.5
           changeFrequency = 'never'
-          url = `${domain}/posts/${p.slug}`
+          url = `${baseUrl}/posts/${p.slug}`
           break
         case 'product':
           priority = 0.8
           changeFrequency = 'weekly'
-          url = `${domain}/shop/${p.slug}`
+          url = `${baseUrl}/shop/${p.slug}`
           break
         default:
           continue

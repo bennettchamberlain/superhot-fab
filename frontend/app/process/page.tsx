@@ -6,6 +6,9 @@ import InfoSection from '@/app/components/InfoSection';
 export const metadata: Metadata = {
   title: 'Process | Superhot Fabrication',
   description: 'How we measure, design, and build your custom fabrication',
+  alternates: {
+    canonical: '/process',
+  },
 };
 
 export default async function ProcessPage() {
