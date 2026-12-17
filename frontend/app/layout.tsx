@@ -19,6 +19,7 @@ import {settingsQuery, musicPlaylistQuery} from '@/sanity/lib/queries'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 import {handleError} from '@/app/client-utils'
 import {getSiteUrl} from '@/lib/site'
+import {DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME} from '@/lib/seo'
 
 /**
  * Generate metadata for the page.
@@ -30,10 +31,11 @@ export async function generateMetadata(): Promise<Metadata> {
     // Metadata should never contain stega
     stega: false,
   })
-  const title = settings?.title || demo.title
-  const description = settings?.description || demo.description
+  const title = settings?.title || demo.title || SITE_NAME
+  const descriptionBlocks = settings?.description || demo.description
+  const description = toPlainText(descriptionBlocks) || DEFAULT_DESCRIPTION
 
-  const ogImage = resolveOpenGraphImage(settings?.ogImage)
+  const sanityOgImage = resolveOpenGraphImage(settings?.ogImage)
   // Prefer the configured public site URL so absolute canonicals/OG URLs always
   // include a scheme. Fall back to Sanity ogImage.metadataBase when present.
   let metadataBase = new URL(getSiteUrl())
@@ -47,15 +49,30 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     // keep getSiteUrl() default
   }
+
+  const siteUrl = getSiteUrl()
+
   return {
     metadataBase,
     title: {
       template: `%s | ${title}`,
-      default: title,
+      default: DEFAULT_TITLE,
     },
-    description: toPlainText(description),
+    description,
     openGraph: {
-      images: ogImage ? [ogImage] : [],
+      type: 'website',
+      locale: 'en_US',
+      url: siteUrl,
+      siteName: SITE_NAME,
+      title: DEFAULT_TITLE,
+      description,
+      ...(sanityOgImage ? {images: [sanityOgImage]} : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: DEFAULT_TITLE,
+      description,
+      ...(sanityOgImage ? {images: [sanityOgImage.url]} : {}),
     },
   }
 }

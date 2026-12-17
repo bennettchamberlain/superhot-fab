@@ -13,7 +13,7 @@ export const description = [
         _key: '4a58edd077880',
         _type: 'span',
         marks: [],
-        text: 'Custom metal fabrication and welding by Superhot Fabrication in San Francisco.',
+        text: 'San Francisco custom metal fabrication — architectural metalwork, welding, railings, steel furniture, 3D scanning, and design-build. We construct your concepts.',
       },
     ],
     markDefs: [],

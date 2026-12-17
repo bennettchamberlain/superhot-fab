@@ -1,15 +1,14 @@
-import { Metadata } from 'next';
 import { sanityFetch } from '@/sanity/lib/live';
 import { allProcessStepsQuery } from '@/sanity/lib/queries';
 import InfoSection from '@/app/components/InfoSection';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Process',
-  description: 'How we measure, design, and build your custom fabrication.',
-  alternates: {
-    canonical: '/process',
-  },
-};
+  description:
+    'How Superhot Fabrication measures, designs, and builds custom metal projects in San Francisco — from 3D scanning to in-house fabrication.',
+  path: '/process',
+});
 
 export default async function ProcessPage() {
   const result = await sanityFetch({

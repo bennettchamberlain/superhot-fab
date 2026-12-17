@@ -1,12 +1,11 @@
-import { Metadata } from 'next';
+import {pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Contact',
-  description: 'Get in touch with Superhot Fabrication in San Francisco.',
-  alternates: {
-    canonical: '/contact',
-  },
-};
+  description:
+    'Contact Superhot Fabrication in San Francisco for custom metal fabrication, welding, and design-build project quotes.',
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

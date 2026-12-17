@@ -1,26 +1,24 @@
-import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import ShimmerText from './components/ShimmerText';
 import HomeHoverEffect from './components/HomeHoverEffect';
 import LocalBusinessJsonLd from './components/LocalBusinessJsonLd';
+import {DEFAULT_DESCRIPTION, DEFAULT_TITLE, pageMetadata} from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: {
-    absolute: 'Superhot Fabrication — We Construct Your Concepts',
-  },
-  description:
-    'Custom metal fabrication, welding, railings, and steel work by Superhot Fabrication in San Francisco. We construct your concepts.',
-  alternates: {
-    canonical: '/',
-  },
-};
+export const metadata = pageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: '/',
+  absoluteTitle: true,
+});
 
 export default function IndexPage() {
   return (
     <main className="relative w-full bg-black overflow-hidden text-white" style={{ height: '100svh', minHeight: '-webkit-fill-available' }}>
       <h1 className="sr-only">
-        Superhot Fabrication — custom metal fabrication and welding in San Francisco
+        Superhot Fabrication is a San Francisco custom metal fabrication shop specializing in
+        architectural metalwork, welding, railings, window bars, privacy screens, custom steel
+        furniture, 3D scanning, and in-house design-build — we construct your concepts.
       </h1>
       <LocalBusinessJsonLd />
 
