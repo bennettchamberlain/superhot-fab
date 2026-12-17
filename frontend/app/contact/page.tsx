@@ -1,8 +1,8 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Contact — Superhot Fabrication',
-  description: 'Get in touch with Superhot Fabrication.',
+  title: 'Contact',
+  description: 'Get in touch with Superhot Fabrication in San Francisco.',
   alternates: {
     canonical: '/contact',
   },

@@ -6,8 +6,11 @@ import HomeHoverEffect from './components/HomeHoverEffect';
 import LocalBusinessJsonLd from './components/LocalBusinessJsonLd';
 
 export const metadata: Metadata = {
-  title: 'Superhot Fabrication — We Construct Your Concepts',
-  description: 'We Construct Your Concepts',
+  title: {
+    absolute: 'Superhot Fabrication — We Construct Your Concepts',
+  },
+  description:
+    'Custom metal fabrication, welding, railings, and steel work by Superhot Fabrication in San Francisco. We construct your concepts.',
   alternates: {
     canonical: '/',
   },
@@ -16,6 +19,9 @@ export const metadata: Metadata = {
 export default function IndexPage() {
   return (
     <main className="relative w-full bg-black overflow-hidden text-white" style={{ height: '100svh', minHeight: '-webkit-fill-available' }}>
+      <h1 className="sr-only">
+        Superhot Fabrication — custom metal fabrication and welding in San Francisco
+      </h1>
       <LocalBusinessJsonLd />
 
       {/* Radiating lines — SVG with exact same % coords as clip-paths */}
