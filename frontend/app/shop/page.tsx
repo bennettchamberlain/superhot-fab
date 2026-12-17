@@ -8,7 +8,7 @@ import {pageMetadata} from '@/lib/seo'
 export const metadata = pageMetadata({
   title: 'Shop',
   description:
-    'Shop products from Superhot Fabrication — custom steel work and merch from our San Francisco metal fabrication shop.',
+    'Shop custom metal fabrication products from Superhot Fabrication in San Francisco — steel furniture, fabricated pieces, and shop-made work ready to order.',
   path: '/shop',
 })
 
