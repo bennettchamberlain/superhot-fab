@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Process',
   description:
-    'How Superhot Fabrication measures, designs, and builds custom metal projects in San Francisco — from 3D scanning to in-house fabrication.',
+    'See how Superhot Fabrication measures, designs, and builds custom metal projects in San Francisco — from 3D scanning and design through in-house fabrication and install.',
   path: '/process',
 });
 

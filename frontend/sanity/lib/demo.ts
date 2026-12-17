@@ -13,7 +13,7 @@ export const description = [
         _key: '4a58edd077880',
         _type: 'span',
         marks: [],
-        text: 'San Francisco custom metal fabrication — architectural metalwork, welding, railings, steel furniture, 3D scanning, and design-build. We construct your concepts.',
+        text: 'San Francisco custom metal fabrication shop specializing in architectural metalwork, welding, railings, window bars, privacy screens, custom steel furniture, 3D scanning, and in-house design-build. We construct your concepts.',
       },
     ],
     markDefs: [],

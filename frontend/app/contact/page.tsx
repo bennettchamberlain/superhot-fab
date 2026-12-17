@@ -3,7 +3,7 @@ import {pageMetadata} from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Contact',
   description:
-    'Contact Superhot Fabrication in San Francisco for custom metal fabrication, welding, and design-build project quotes.',
+    'Contact Superhot Fabrication in San Francisco for custom metal fabrication, welding, railings, and steel design-build projects. Call (415) 635-7014 or email help@superhotfab.com.',
   path: '/contact',
 });
 

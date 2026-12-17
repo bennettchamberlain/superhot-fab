@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises'
 import {join} from 'node:path'
 
 export const alt =
-  'Superhot Fabrication — custom metal fabrication shop in San Francisco'
+  'Superhot Fabrication — Custom Metal Fabrication Shop · San Francisco — We Construct Your Concepts'
 export const size = {width: 1200, height: 630}
 export const contentType = 'image/png'
 

@@ -5,9 +5,9 @@ export const SITE_NAME = 'Superhot Fabrication'
 
 export const DEFAULT_TITLE = 'Superhot Fabrication — We Construct Your Concepts'
 
-/** Default site-wide meta description (~155 chars) for SF local fabrication SEO. */
+/** Default site-wide meta description for SF local fabrication SEO. */
 export const DEFAULT_DESCRIPTION =
-  'San Francisco custom metal fabrication — architectural metalwork, welding, railings, steel furniture, 3D scanning, and design-build. We construct your concepts.'
+  'San Francisco custom metal fabrication shop specializing in architectural metalwork, welding, railings, window bars, privacy screens, custom steel furniture, 3D scanning, and in-house design-build. We construct your concepts.'
 
 type PageSeoInput = {
   title: string

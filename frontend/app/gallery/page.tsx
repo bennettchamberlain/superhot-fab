@@ -32,7 +32,7 @@ const GALLERIES_QUERY = `*[_type == "gallery" && slug.current == "fabrication-po
 export const metadata = pageMetadata({
   title: 'Gallery',
   description:
-    'Browse custom metal fabrication projects from Superhot Fabrication in San Francisco — steel work, welding, and architectural metal.',
+    'Browse the Superhot Fabrication gallery — custom metal railings, window bars, privacy screens, steel furniture, and architectural metalwork fabricated in San Francisco.',
   path: '/gallery',
 })
 
