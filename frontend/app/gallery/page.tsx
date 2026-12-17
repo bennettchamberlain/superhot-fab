@@ -1,6 +1,6 @@
-import {Metadata} from 'next'
 import {sanityFetch} from '@/sanity/lib/live'
 import {CanvasMosaic} from '@/app/components/CanvasMosaic'
+import {pageMetadata} from '@/lib/seo'
 
 const GALLERIES_QUERY = `*[_type == "gallery" && slug.current == "fabrication-portfolio"][0] {
   _id,
@@ -29,13 +29,12 @@ const GALLERIES_QUERY = `*[_type == "gallery" && slug.current == "fabrication-po
   }
 }`
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Gallery',
-  description: 'Portfolio of custom metal fabrication projects by Superhot Fabrication.',
-  alternates: {
-    canonical: '/gallery',
-  },
-}
+  description:
+    'Browse custom metal fabrication projects from Superhot Fabrication in San Francisco — steel work, welding, and architectural metal.',
+  path: '/gallery',
+})
 
 export default async function GalleryListPage() {
   const {data: gallery} = await sanityFetch({query: GALLERIES_QUERY})

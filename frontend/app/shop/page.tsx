@@ -1,17 +1,16 @@
 import Link from 'next/link'
-import {Metadata} from 'next'
 import {sanityFetch} from '@/sanity/lib/live'
 import {allProductsQuery} from '@/sanity/lib/queries'
 import SanityImage from '@/app/components/SanityImage'
 import CartIcon from '@/app/components/CartIcon'
+import {pageMetadata} from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Shop',
-  description: 'Browse custom fabrication products from Superhot Fabrication.',
-  alternates: {
-    canonical: '/shop',
-  },
-}
+  description:
+    'Shop products from Superhot Fabrication — custom steel work and merch from our San Francisco metal fabrication shop.',
+  path: '/shop',
+})
 
 export default async function ShopPage() {
   let products: any[] = []
