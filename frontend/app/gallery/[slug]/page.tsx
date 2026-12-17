@@ -36,7 +36,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {data: gallery} = await sanityFetch({query: GALLERY_QUERY, params: {slug}})
   if (!gallery) return {title: 'Gallery Not Found'}
   return {
-    title: `${gallery.title} — Superhot Fabrication`,
+    title: gallery.title,
     description: gallery.description ?? `${gallery.title} gallery`,
     alternates: {
       canonical: `/gallery/${slug}`,

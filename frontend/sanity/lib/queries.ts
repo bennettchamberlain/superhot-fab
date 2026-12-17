@@ -69,7 +69,7 @@ export const getPageQuery = defineQuery(`
 `)
 
 export const sitemapData = defineQuery(`
-  *[(_type == "post" || _type == "product") && defined(slug.current)] | order(_type asc) {
+  *[(_type == "post" || _type == "product" || _type == "gallery") && defined(slug.current)] | order(_type asc) {
     "slug": slug.current,
     _type,
     _updatedAt,

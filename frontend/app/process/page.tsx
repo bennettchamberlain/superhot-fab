@@ -4,8 +4,8 @@ import { allProcessStepsQuery } from '@/sanity/lib/queries';
 import InfoSection from '@/app/components/InfoSection';
 
 export const metadata: Metadata = {
-  title: 'Process | Superhot Fabrication',
-  description: 'How we measure, design, and build your custom fabrication',
+  title: 'Process',
+  description: 'How we measure, design, and build your custom fabrication.',
   alternates: {
     canonical: '/process',
   },

@@ -1,10 +1,9 @@
 import type {Metadata} from 'next'
-import Head from 'next/head'
+import {notFound} from 'next/navigation'
 
 import PageBuilderPage from '@/app/components/PageBuilder'
 import {sanityFetch} from '@/sanity/lib/live'
 import {getPageQuery, pagesSlugs} from '@/sanity/lib/queries'
-import {PageOnboarding} from '@/app/components/Onboarding'
 import {PageBuilderSection} from '@/sanity/lib/types'
 
 type Props = {
@@ -51,9 +50,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   // Handle case where page type doesn't exist in schema
   const pageData = page as PageData | null
 
+  if (!pageData?._id) {
+    notFound()
+  }
+
   return {
-    title: pageData?.name ?? 'Page',
-    description: pageData?.heading ?? '',
+    title: pageData.name ?? 'Page',
+    description: pageData.heading ?? '',
     alternates: {
       canonical: `/${params.slug}`,
     },
@@ -68,18 +71,11 @@ export default async function Page(props: Props) {
   const pageData = page as PageData | null
 
   if (!pageData?._id) {
-    return (
-      <div className="py-40">
-        <PageOnboarding />
-      </div>
-    )
+    notFound()
   }
 
   return (
     <div className="my-12 lg:my-24">
-      <Head>
-        <title>{pageData.heading}</title>
-      </Head>
       <div className="">
         <div className="container">
           <div className="pb-6 border-b border-gray-100">

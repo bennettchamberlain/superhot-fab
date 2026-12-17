@@ -6,8 +6,8 @@ import SanityImage from '@/app/components/SanityImage'
 import CartIcon from '@/app/components/CartIcon'
 
 export const metadata: Metadata = {
-  title: 'Shop | Superhot Fabrication',
-  description: 'Browse our collection of custom fabrication products',
+  title: 'Shop',
+  description: 'Browse custom fabrication products from Superhot Fabrication.',
   alternates: {
     canonical: '/shop',
   },

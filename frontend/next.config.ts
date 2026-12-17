@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{type: 'host', value: 'www.superhotfab.com'}],
+        destination: 'https://superhotfab.com/:path*',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig
